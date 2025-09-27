@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern Bookstore Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <h1>Modern Bookstore</h1>
+    </div>
+
+    <nav class="top-actions">
+      <button id="liked-btn" class="icon-btn" title="Liked">
+        <span>💖</span>
+        <span id="liked-count" class="badge">0</span>
+      </button>
+
+      <button id="cart-btn" class="icon-btn" title="Cart">
+        <span>🛒</span>
+        <span id="cart-count" class="badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>welcome to Bookstore</h2>
+      <p>Every book is a new beginning...</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="filters">
+      <button class="filter-btn active" data-genre="all">All</button>
+      <button class="filter-btn" data-genre="fiction">Fiction</button>
+      <button class="filter-btn" data-genre="nonfiction">Non-Fiction</button>
+      <button class="filter-btn" data-genre="scifi">Sci-Fi</button>
+      <button class="filter-btn" data-genre="horror">Horror</button>
+      <button class="filter-btn" data-genre="children">Children</button>
+      <button class="filter-btn" data-genre="spstationery">Stationery</button>
+    </div>
+    <!-- 🔍 Search bar -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by title or author...">
+    </div>
+
+    <div class="grid" id="product-grid">
+      <!-- Product cards: data attributes used by JS -->
+      <!-- Books -->
+      <article class="card fiction" data-id="b1" data-genre="fiction" data-title="The Great Story" data-author="John Doe" data-price="250" data-img="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg">
+        <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg" alt="The Great Story">
+        <div class="card-body">
+          <h3>The Great Story</h3>
+          <p class="muted">John Doe</p>
+          <div class="card-foot">
+            <span class="price">₹250</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+        
+      </article>
+
+      <article class="card scifi" data-id="b2" data-genre="scifi" data-title="Future World" data-author="Emily White" data-price="400" data-img="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg">
+        <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg" alt="Future World">
+        <div class="card-body">
+          <h3>Future World</h3>
+          <p class="muted">Emily White</p>
+          <div class="card-foot">
+            <span class="price">₹400</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+      
+      </article>
+
+      <article class="card nonfiction" data-id="b3" data-genre="nonfiction" data-title="Real Life Stories" data-author="Alex Brown" data-price="350" data-img="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg">
+        <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg" alt="Real Life Stories">
+        <div class="card-body">
+          <h3>Real Life Stories</h3>
+          <p class="muted">Alex Brown</p>
+          <div class="card-foot">
+            <span class="price">₹350</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+        
+      </article>
+
+      <article class="card horror" data-id="b4" data-genre="horror" data-title="Night Terrors" data-author="Chris Black" data-price="320" data-img="https://picsum.photos/seed/book4/400/600">
+        <img loading="lazy" src="https://picsum.photos/seed/book4/400/260" alt="Night Terrors">
+        <div class="card-body">
+          <h3>Night Terrors</h3>
+          <p class="muted">Chris Black</p>
+          <div class="card-foot">
+            <span class="price">₹320</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+      
+        </div>
+    
+      </article>
+
+      <!-- Children -->
+      <article class="card children" data-id="b5" data-genre="children" data-title="Fun Tales" data-author="Lily Green" data-price="200" data-img="https://picsum.photos/seed/book5/400/600">
+        <img loading="lazy" src="https://picsum.photos/seed/book5/400/260" alt="Fun Tales">
+        <div class="card-body">
+          <h3>Fun Tales</h3>
+          <p class="muted">Lily Green</p>
+          <div class="card-foot">
+            <span class="price">₹200</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+      
+      </article>
+
+      <!-- Stationery items -->
+      <article class="card spstationery" data-id="s1" data-genre="spstationery" data-title="Sketch Pens Set" data-author="" data-price="120" data-img="https://m.media-amazon.com/images/I/61jFt6HXA2L._UF894%2C1000_QL80_.jpg">
+        <img loading="lazy" src="https://m.media-amazon.com/images/I/61jFt6HXA2L._UF894%2C1000_QL80_.jpg" alt="Sketch Pens">
+        <div class="card-body">
+          <h3>Sketch Pens Set</h3>
+          <p class="muted">12 colors</p>
+          <div class="card-foot">
+            <span class="price">₹120</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+    
+      </article>
+
+      <article class="card spstationery" data-id="s2" data-genre="spstationery" data-title="Markers Pack" data-author="" data-price="90" data-img="https://d1v72txp4rf8db.cloudfront.net/media/catalog/product/cache/60c659ff331e2b48b782749128dc0f61/t/o/tom_72458_1_3.jpg">
+        <img loading="lazy" src="https://d1v72txp4rf8db.cloudfront.net/media/catalog/product/cache/60c659ff331e2b48b782749128dc0f61/t/o/tom_72458_1_3.jpg" alt="Markers">
+        <div class="card-body">
+          <h3>Markers Pack</h3>
+          <p class="muted">8 pcs</p>
+          <div class="card-foot">
+            <span class="price">₹90</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+    
+      </article>
+
+      <article class="card spstationery" data-id="s3" data-genre="spstationery" data-title="Page Holders" data-author="" data-price="60" data-img="https://blog.tombowusa.com/wp-content/uploads/files/080520_Natalie-Shaw_16.jpg">
+        <img loading="lazy" src="https://blog.tombowusa.com/wp-content/uploads/files/080520_Natalie-Shaw_16.jpg" alt="Page Holders">
+        <div class="card-body">
+          <h3>Page Holders</h3>
+          <p class="muted">Set of 10</p>
+          <div class="card-foot">
+            <span class="price">₹60</span>
+            <div class="card-actions">
+              <button class="like small">❤️</button>
+              <button class="add small">Add</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Cart side panel -->
+  <aside id="cart-panel" class="side-panel">
+    <div class="panel-head">
+      <h3>🛒 Cart</h3>
+      <button class="close-panel" data-target="cart-panel">✕</button>
+    </div>
+    <div id="cart-items" class="panel-list">
+      <!-- JS inserts cart items here -->
+    </div>
+    <div class="panel-footer">
+      <div class="total">Total: <span id="cart-total">₹0</span></div>
+      <button id="checkout" class="primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Liked side panel -->
+  <aside id="liked-panel" class="side-panel">
+    <div class="panel-head">
+      <h3>💖 Liked</h3>
+      <button class="close-panel" data-target="liked-panel">✕</button>
+    </div>
+    <div id="liked-items" class="panel-list">
+      <!-- JS inserts liked items here -->
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
